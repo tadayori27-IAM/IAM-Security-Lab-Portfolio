@@ -1,0 +1,23 @@
+# Project 1A: Tenant Provisioning, RBAC Structure, and License Lifecycle Management
+
+## Objective
+To build a secure, isolated enterprise identity sandbox in Microsoft Entra ID to simulate a corporate directory infrastructure, implement Role-Based Access Control (RBAC), and manage advanced licensing requirements.
+
+## Technologies Used
+* Microsoft Entra ID (Azure AD)
+* Microsoft 365 Enterprise Billing Engine
+* Role-Based Access Control (RBAC)
+
+## Steps Executed
+1. **Tenant Deployment:** Provisioned a cloud-only environment and established a dedicated `lab-admin` global administrator account using custom enterprise naming conventions.
+2. **Directory Engineering:** Configured a structured user directory by provisioning test user accounts mimicking corporate personas (`alice.hr` and `bob.it`).
+3. **RBAC Architecture:** Created an operational Security Group (`IT-Department`) and dynamically mapped user identities to the group to demonstrate proper least-privilege administrative boundary management.
+
+## Real-World Troubleshooting Experience
+* **The Issue:** Attempted to assign Microsoft Entra ID P2 licenses to the administrative accounts, resulting in a deployment failure: `License assignment cannot be done for user with invalid usage location`.
+* **The Root Cause:** Identified that Microsoft's billing engine enforces geographic compliance boundaries and restricts premium license provisioning if a user's digital profile lacks a designated country code.
+* **The Resolution:** Remediated the identity metadata by altering the user properties, explicitly defining the **Usage Location** parameter, and successfully forcing the license synchronization engine to clear the blocker.
+
+## Verification & Key Learnings
+* **Verification:** Confirmed the successful assignment of the premium feature set, scaling the tenant capability to support advanced governance and conditional access policies.
+* **Key Learning:** Gained hands-on experience navigating the core relationship between identity profile completeness and automated cloud licensing workflows in an enterprise environment.
